@@ -1,0 +1,51 @@
+namespace Quantum
+{
+    using Photon.Deterministic;
+
+	public unsafe class MovementSystem : SystemMainThreadFilter<MovementSystem.Filter>, ISignalOnPlayerAdded
+    {
+        public override void Update(Frame f, ref Filter filter)
+        {
+            var input = f.GetPlayerInput(filter.Link->Player);
+
+            var direction = input->Direction;
+            if (direction.Magnitude > 1)
+            {
+                direction = direction.Normalized;
+            }
+
+            if (input->Jump.WasPressed)
+            {
+                filter.KCC->Jump(f);
+            }
+
+            filter.KCC->Move(f, filter.Entity, direction.XOY);
+        }
+
+		public struct Filter
+        {
+            public EntityRef Entity;
+            public Transform3D* Transform;
+            public CharacterController3D* KCC;
+            public PlayerLink* Link;
+        }
+
+		void ISignalOnPlayerAdded.OnPlayerAdded(Frame f, PlayerRef player, bool firstTime)
+		{
+            var runtimePlayer = f.GetPlayerData(player);
+            var entity = f.Create(runtimePlayer.PlayerAvatar);
+
+            var link = new PlayerLink()
+            {
+                Player = player
+            };
+            f.Add(entity, link);
+
+			//if (f.Unsafe.TryGetPointer<Transform3D>(entity, out Transform3D* transform))
+			if (f.Unsafe.TryGetPointer<Transform3D>(entity, out var transform))
+			{
+                transform->Position = new FPVector3(player * 2, 2, 0);
+            }
+		}
+	}
+}

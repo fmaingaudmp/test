@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 8480eb79b58ba4548949fa522d6ce628
+labels:
+- QuantumDefaultGlobal
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 0c1b5134111a460c9bb0f5ec80d3229c, type: 3}
+  LogImportTimes: 0
