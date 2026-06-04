@@ -271,6 +271,7 @@ GameObject:
   - component: {fileID: 298214548}
   - component: {fileID: 298214547}
   - component: {fileID: 298214549}
+  - component: {fileID: 298214550}
   m_Layer: 0
   m_Name: QuantumEntityViewUpdater
   m_TagString: Untagged
@@ -328,6 +329,19 @@ MonoBehaviour:
   _hidePooledObjectsInHierarchy: 1
   _resetGameObjectScale: 0
   _precacheObjects: []
+--- !u!114 &298214550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 298214546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b5f88bed5de0264cb37dd02f9e075b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MyCamera: {fileID: 1209800810}
 --- !u!1 &614572956
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,6 +396,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &965837835 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4806948033124636103, guid: 67aa8e87273488345bb9db92e45a49d7, type: 3}
+  m_PrefabInstance: {fileID: 3092718501573456917}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &994132543
 GameObject:
   m_ObjectHideFlags: 0
@@ -916,14 +935,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7918318425937718858, guid: 67aa8e87273488345bb9db92e45a49d7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3092718501573456919}
+      addedObject: {fileID: 3092718501573456926}
   m_SourcePrefab: {fileID: 100100000, guid: 67aa8e87273488345bb9db92e45a49d7, type: 3}
 --- !u!1 &3092718501573456918 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7918318425937718858, guid: 67aa8e87273488345bb9db92e45a49d7, type: 3}
   m_PrefabInstance: {fileID: 3092718501573456917}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3092718501573456919
+--- !u!114 &3092718501573456926
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -932,15 +951,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3092718501573456918}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf775a19aa57ce240b4432f69daf7055, type: 3}
+  m_Script: {fileID: 11500000, guid: 7ef211043a90cfb47833715297124e56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Prototype:
-    Spec:
-      Id:
-        Value: 418897903254371223
-    Power:
-      RawValue: 0
+  anim: {fileID: 965837835}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
