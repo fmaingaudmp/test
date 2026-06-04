@@ -18,8 +18,14 @@ namespace Quantum
             {
                 filter.KCC->Jump(f);
             }
+			filter.KCC->Move(f, filter.Entity, direction.XOY);
 
-            filter.KCC->Move(f, filter.Entity, direction.XOY);
+			var velocity = filter.KCC->Velocity;
+            velocity.Y = 0;
+            if (velocity.Magnitude > FP.EN2)
+            {
+                filter.Transform->Rotation = FPQuaternion.LookRotation(velocity.Normalized);
+            }
         }
 
 		public struct Filter
