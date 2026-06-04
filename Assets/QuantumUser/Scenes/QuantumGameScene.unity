@@ -913,8 +913,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7918318425937718858, guid: 67aa8e87273488345bb9db92e45a49d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3092718501573456919}
   m_SourcePrefab: {fileID: 100100000, guid: 67aa8e87273488345bb9db92e45a49d7, type: 3}
+--- !u!1 &3092718501573456918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7918318425937718858, guid: 67aa8e87273488345bb9db92e45a49d7, type: 3}
+  m_PrefabInstance: {fileID: 3092718501573456917}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3092718501573456919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3092718501573456918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf775a19aa57ce240b4432f69daf7055, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Prototype:
+    Spec:
+      Id:
+        Value: 418897903254371223
+    Power:
+      RawValue: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,5 +1,13 @@
+asset CharacterSpec;
+
 component PlayerLink {
 	PlayerRef Player;
+}
+
+component CharacterStats {
+	AssetRef<CharacterSpec> Spec;
+	[ExcludeFromPrototype]
+	FP Power;
 }
 
 input {
