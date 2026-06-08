@@ -16,9 +16,13 @@ namespace Quantum
 
             if (input->Jump.WasPressed)
             {
-                filter.KCC->Jump(f);
+				UnityEngine.Debug.Log($"{UnityEngine.Time.frameCount} Demande saut\n");
+				filter.KCC->Jump(f);
             }
-			filter.KCC->Move(f, filter.Entity, direction.XOY);
+            else
+            {
+                filter.KCC->Move(f, filter.Entity, direction.XOY);
+            }
 
 			var velocity = filter.KCC->Velocity;
             velocity.Y = 0;

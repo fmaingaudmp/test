@@ -4,7 +4,6 @@ using Quantum;
 public class AnimationView : QuantumEntityViewComponent<CustomViewContext>
 {
 	private Animator _anim;
-	private bool _wasGrounded;
 
 	public override void OnInitialize()
 	{
@@ -20,16 +19,10 @@ public class AnimationView : QuantumEntityViewComponent<CustomViewContext>
 	{
 		var kcc = PredictedFrame.Get<CharacterController3D>(EntityRef);
 
-		bool hasJumped = false;
-		if (kcc.Grounded == false && _wasGrounded == true)
-		{
-			hasJumped = true;
-		}
-		_wasGrounded = kcc.Grounded;
-
 		var speed = kcc.Velocity.Magnitude.AsFloat;
-		if (hasJumped == true)
+		if (kcc.Jumped)
 		{
+			Debug.Log($"{Time.frameCount} Sauté\n");
 			_anim.SetTrigger("Jump");
 		}
 		else if (speed > 0f && kcc.Grounded)
