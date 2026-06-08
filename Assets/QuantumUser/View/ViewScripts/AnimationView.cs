@@ -22,7 +22,7 @@ public class AnimationView : QuantumEntityViewComponent<CustomViewContext>
 		var speed = kcc.Velocity.Magnitude.AsFloat;
 		if (kcc.Jumped)
 		{
-			Debug.Log($"{Time.frameCount} Sauté\n");
+			Debug.Log($"{Time.frameCount} JUMPED FLAG IS TRUE ON UPDATE VIEW, TRIG JUMP ANIMATION\n");
 			_anim.SetTrigger("Jump");
 		}
 		else if (speed > 0f && kcc.Grounded)
