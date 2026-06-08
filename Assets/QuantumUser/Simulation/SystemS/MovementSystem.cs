@@ -17,11 +17,8 @@ namespace Quantum
             if (input->Jump.WasPressed)
             {
 				UnityEngine.Debug.Log($"{UnityEngine.Time.frameCount} JUMP REQUESTED\n");
+				f.Events.PlayerJumped(filter.Entity);
 				filter.KCC->Jump(f);
-                if (filter.KCC->Jumped == true)
-                {
-					UnityEngine.Debug.Log($"{UnityEngine.Time.frameCount} JUMP FLAG IS TRUE AFTER REQUEST\n");
-				}
 			}
             else
             {

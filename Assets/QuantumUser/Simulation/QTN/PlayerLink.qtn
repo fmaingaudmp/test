@@ -14,3 +14,8 @@ input {
 	FPVector2 Direction;
 	button Jump;
 }
+
+event PlayerJumped
+{
+    EntityRef Entity;
+}

@@ -8,8 +8,18 @@ public class AnimationView : QuantumEntityViewComponent<CustomViewContext>
 	public override void OnInitialize()
 	{
 		_anim = GetComponentInChildren<Animator>();
+
+		QuantumEvent.Subscribe<EventPlayerJumped>(this, OnPlayerJumped);
 	}
 
+	private void OnPlayerJumped(EventPlayerJumped e)
+	{
+		if (e.Entity == EntityRef)
+		{
+			Debug.Log($"{Time.frameCount} TRIG JUMP ANIMATION");
+			_anim.SetTrigger("Jump");
+		}
+	}
 	public override void OnActivate(Frame frame)
 	{
 		
@@ -20,12 +30,7 @@ public class AnimationView : QuantumEntityViewComponent<CustomViewContext>
 		var kcc = PredictedFrame.Get<CharacterController3D>(EntityRef);
 
 		var speed = kcc.Velocity.Magnitude.AsFloat;
-		if (kcc.Jumped)
-		{
-			Debug.Log($"{Time.frameCount} JUMPED FLAG IS TRUE ON UPDATE VIEW, TRIG JUMP ANIMATION\n");
-			_anim.SetTrigger("Jump");
-		}
-		else if (speed > 0f && kcc.Grounded)
+		if (speed > 0f && kcc.Grounded)
 		{
 			_anim.SetFloat("Speed", kcc.Velocity.Magnitude.AsFloat);
 		}
