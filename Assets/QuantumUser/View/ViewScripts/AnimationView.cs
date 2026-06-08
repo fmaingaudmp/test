@@ -16,7 +16,6 @@ public class AnimationView : QuantumEntityViewComponent<CustomViewContext>
 	{
 		if (e.Entity == EntityRef)
 		{
-			Debug.Log($"{Time.frameCount} TRIG JUMP ANIMATION");
 			_anim.SetTrigger("Jump");
 		}
 	}
